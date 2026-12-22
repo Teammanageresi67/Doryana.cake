@@ -1,1 +1,1129 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doryana.cake 🧁</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fff1f2 100%);
+    min-height: 100vh;
+    padding: 20px 15px;
+    margin: 0;
+    color: #4a2c3a;
+  }
+  .brand { text-align: center; margin-bottom: 10px; padding: 18px 10px 8px; }
+  .brand-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px; font-weight: 700; color: #be185d;
+    letter-spacing: 1px; text-shadow: 0 3px 8px rgba(190,24,93,0.15);
+  }
+  .brand-name .dot { color: #ec4899; }
+  .brand-sub {
+    font-size: 13px; color: #9d4d6f; margin-top: 4px;
+    letter-spacing: 3px; text-transform: uppercase;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .brand-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, #ec4899, #f9a8d4);
+    border-radius: 3px; margin: 12px auto 0;
+  }
+  h1 {
+    text-align: center; font-size: 20px; color: #be185d;
+    margin: 20px 0 25px; font-weight: 600;
+  }
+  .top-nav {
+    display: flex; gap: 8px; margin-bottom: 16px;
+  }
+  .nav-btn {
+    flex: 1; padding: 11px; border-radius: 12px;
+    background: #fff; border: 1.5px solid #fbcfe8;
+    color: #9d4d6f; font-family: inherit; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: all .15s;
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 12px rgba(236,72,153,0.3);
+  }
+  .current-cake-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border-radius: 14px; padding: 12px 16px;
+    margin-bottom: 16px; border: 1px solid #fce7f3;
+    box-shadow: 0 4px 12px rgba(190,24,93,0.06);
+  }
+  .current-cake-bar .label { font-size: 12px; color: #9d4d6f; }
+  .current-cake-bar .name { font-size: 15px; font-weight: 700; color: #be185d; }
+  .current-cake-bar .edit-btn {
+    background: #fdf2f8; color: #be185d;
+    border: 1px solid #fbcfe8; border-radius: 10px;
+    padding: 6px 12px; font-family: inherit; font-size: 12px;
+    cursor: pointer; flex: 0 0 auto; margin-right: 10px;
+  }
+  .card {
+    background: #fff; border-radius: 20px; padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 30px rgba(190,24,93,0.08);
+    border: 1px solid rgba(190,24,93,0.06);
+  }
+  .card h3 {
+    margin-top: 0; font-size: 16px; color: #be185d;
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 12px; border-bottom: 2px dashed #fce7f3;
+    margin-bottom: 18px;
+  }
+  .mat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .mat-item {
+    background: #fdf2f8; border-radius: 14px; padding: 14px;
+    border: 1px solid #fce7f3;
+    transition: transform .15s, box-shadow .15s;
+    position: relative;
+  }
+  .mat-item:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(190,24,93,0.12);
+  }
+  .mat-item label {
+    display: block; font-size: 12px; color: #9d4d6f;
+    margin-bottom: 5px; font-weight: 600;
+  }
+  .mat-item .emoji { font-size: 16px; margin-left: 4px; }
+  .mat-item .remove-mat {
+    position: absolute; top: 8px; left: 8px;
+    background: #fce7f3; color: #be185d;
+    border: none; border-radius: 8px;
+    width: 24px; height: 24px; font-size: 14px;
+    cursor: pointer; line-height: 1;
+  }
+  input[type="number"], input[type="text"], input[type="date"], select {
+    width: 100%; padding: 9px 10px;
+    border: 1.5px solid #fbcfe8; border-radius: 10px;
+    font-family: inherit; font-size: 14px;
+    background: #fff; color: #4a2c3a;
+    transition: border .15s, box-shadow .15s;
+    margin-bottom: 8px;
+  }
+  input:focus, select:focus {
+    outline: none; border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236,72,153,0.12);
+  }
+  .extra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .extra-item label {
+    display: block; font-size: 12px; color: #9d4d6f;
+    margin-bottom: 5px; font-weight: 600;
+  }
+  .btn-row { display: flex; gap: 12px; margin-top: 5px; }
+  button {
+    flex: 1; padding: 14px; border: none; border-radius: 14px;
+    font-family: inherit; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: transform .12s, box-shadow .12s;
+  }
+  .btn-calc {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff; box-shadow: 0 6px 18px rgba(236,72,153,0.35);
+  }
+  .btn-calc:active { transform: scale(0.97); }
+  .btn-clear {
+    background: #fdf2f8; color: #be185d;
+    border: 1.5px solid #fbcfe8;
+  }
+  .btn-clear:active { transform: scale(0.97); }
+  .btn-add-mat {
+    width: 100%; margin-top: 14px;
+    background: #fdf2f8; color: #be185d;
+    border: 1.5px dashed #fbcfe8;
+    padding: 12px; font-size: 14px;
+  }
+  .result {
+    background: #fff; border-radius: 20px; padding: 20px;
+    margin-top: 18px;
+    box-shadow: 0 8px 30px rgba(190,24,93,0.08);
+    animation: fadeIn .35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .cost-row {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 9px 0;
+    border-bottom: 1px dashed #fce7f3; font-size: 14px;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-row .name { color: #6b3a4d; }
+  .cost-row .val { font-weight: 700; color: #be185d; }
+  .formula {
+    font-size: 11px; color: #b3899b;
+    margin: 2px 0 6px; padding-right: 4px;
+  }
+  .final {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff; border-radius: 20px; padding: 24px;
+    margin-top: 18px; text-align: center;
+    box-shadow: 0 10px 30px rgba(190,24,93,0.3);
+    animation: fadeIn .35s ease;
+  }
+  .final .label { font-size: 14px; opacity: .9; }
+  .final .amount {
+    font-size: 32px; font-weight: 700;
+    margin: 8px 0; letter-spacing: -1px;
+  }
+  .final small { display: block; font-size: 12px; opacity: .85; margin-top: 4px; }
+  .bar {
+    height: 10px; background: #fce7f3; border-radius: 6px;
+    overflow: hidden; margin-top: 6px; display: flex;
+  }
+  .bar span { display: block; height: 100%; }
+  .fin-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .fin-box {
+    background: #fdf2f8; border-radius: 14px; padding: 14px;
+    border: 1px solid #fce7f3; text-align: center;
+  }
+  .fin-box .lbl { font-size: 12px; color: #9d4d6f; margin-bottom: 6px; }
+  .fin-box .num { font-size: 18px; font-weight: 700; color: #be185d; }
+  .fin-box.profit .num { color: #16a34a; }
+  .fin-box.loss .num { color: #dc2626; }
+  .sale-row {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 10px 0;
+    border-bottom: 1px dashed #fce7f3; font-size: 13px;
+  }
+  .sale-row:last-child { border-bottom: none; }
+  .sale-row .info { color: #6b3a4d; }
+  .sale-row .info small { display: block; color: #b3899b; font-size: 11px; }
+  .sale-row .profit { font-weight: 700; color: #16a34a; }
+  .sale-row .profit.neg { color: #dc2626; }
+  .sale-row .del-btn {
+    background: #fdf2f8; color: #be185d;
+    border: 1px solid #fbcfe8; border-radius: 8px;
+    padding: 4px 8px; font-size: 12px;
+    cursor: pointer; margin-right: 8px; flex: 0 0 auto;
+  }
+  .monthly-toggle {
+    background: #fdf2f8; color: #be185d;
+    border: 1.5px dashed #fbcfe8; border-radius: 12px;
+    padding: 10px; width: 100%; font-family: inherit;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    margin-top: 10px;
+  }
+  .monthly-panel { margin-top: 12px; display: none; }
+  .monthly-panel.open { display: block; }
+  .month-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px dashed #fce7f3;
+    font-size: 13px;
+  }
+  .month-row:last-child { border-bottom: none; }
+  .month-row .m { color: #6b3a4d; font-weight: 600; }
+  .month-row .p { color: #16a34a; font-weight: 700; }
+  .month-row .p.neg { color: #dc2626; }
+  .empty-msg {
+    text-align: center; color: #b3899b;
+    font-size: 13px; padding: 20px 0;
+  }
+
+  /* لیست کیک‌ها */
+  .cake-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .cake-card {
+    background: #fdf2f8; border-radius: 14px; padding: 16px;
+    border: 1.5px solid #fce7f3;
+    cursor: pointer; transition: all .15s;
+    position: relative;
+  }
+  .cake-card:hover, .cake-card.active {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(190,24,93,0.15);
+    border-color: #ec4899;
+  }
+  .cake-card.active {
+    background: linear-gradient(135deg, #fce7f3, #fdf2f8);
+  }
+  .cake-card .cake-name {
+    font-size: 15px; font-weight: 700; color: #be185d;
+    margin-bottom: 6px;
+  }
+  .cake-card .cake-cost {
+    font-size: 12px; color: #9d4d6f;
+  }
+  .cake-card .cake-actions {
+    display: flex; gap: 6px; margin-top: 10px;
+  }
+  .cake-card .cake-actions button {
+    flex: 1; padding: 6px; font-size: 11px;
+    border-radius: 8px; font-weight: 600;
+  }
+  .cake-card .edit-btn {
+    background: #fff; color: #be185d;
+    border: 1px solid #fbcfe8;
+  }
+  .cake-card .del-btn-cake {
+    background: #fce7f3; color: #be185d;
+    border: 1px solid #fbcfe8;
+  }
+  .add-cake-btn {
+    width: 100%; margin-top: 14px;
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff; padding: 13px; font-size: 15px;
+  }
+
+  /* مودال */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(30, 10, 20, 0.75);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px;
+    z-index: 999;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 22px; padding: 24px;
+    width: 100%; max-width: 380px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: popIn .25s ease;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal h3 {
+    margin: 0 0 18px; font-size: 18px; color: #be185d; text-align: center;
+  }
+  .modal label {
+    display: block; font-size: 13px; color: #6b3a4d;
+    margin-bottom: 6px; font-weight: 600;
+  }
+  .modal input[type="text"] {
+    margin-bottom: 16px; font-size: 15px; padding: 11px 12px;
+  }
+  .unit-choice { display: flex; gap: 10px; margin-bottom: 20px; }
+  .unit-btn {
+    flex: 1; padding: 14px 8px; border-radius: 14px;
+    border: 2px solid #fbcfe8; background: #fdf2f8;
+    color: #9d4d6f; font-family: inherit; font-size: 14px;
+    font-weight: 700; cursor: pointer; transition: all .15s; text-align: center;
+  }
+  .unit-btn.selected {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 12px rgba(236,72,153,0.3);
+  }
+  .unit-btn small { display: block; font-size: 10px; font-weight: 400; opacity: .85; margin-top: 2px; }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions button { padding: 13px; font-size: 15px; }
+  .btn-cancel {
+    background: #fdf2f8; color: #be185d; border: 1.5px solid #fbcfe8;
+  }
+  .save-area {
+    display: flex; gap: 10px; margin-top: 14px;
+  }
+  .save-area button {
+    flex: 1; padding: 12px; font-size: 13px; border-radius: 12px;
+  }
+  .btn-save {
+    background: #fff; color: #be185d; border: 1.5px solid #fbcfe8;
+  }
+  .btn-load {
+    background: #fff; color: #be185d; border: 1.5px solid #fbcfe8;
+  }
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <div class="brand-name">Doryana<span class="dot">.</span>cake</div>
+  <div class="brand-sub">Homemade Cakes</div>
+  <div class="brand-line"></div>
+</div>
+
+<h1>🧁 محاسبه قیمت تمام‌شده کیک</h1>
+
+<div class="top-nav">
+  <button class="nav-btn active" id="navCake" onclick="showView('cake')">🧮 محاسبه کیک</button>
+  <button class="nav-btn" id="navList" onclick="showView('list')">📚 کیک‌های من</button>
+  <button class="nav-btn" id="navFin" onclick="showView('fin')">💰 مالی</button>
+</div>
+
+<!-- ===== نمای محاسبه کیک ===== -->
+<div id="cakeView">
+  <div class="current-cake-bar">
+    <div>
+      <div class="label">کیک فعلی</div>
+      <div class="name" id="currentCakeName">—</div>
+    </div>
+    <button class="edit-btn" onclick="showView('list')">تغییر کیک</button>
+  </div>
+
+  <div class="card">
+    <h3>🌾 مواد اولیه</h3>
+    <div class="mat-grid" id="materials"></div>
+    <button class="btn-add-mat" onclick="openAddMaterial()">➕ افزودن ماده جدید</button>
+  </div>
+
+  <div class="card">
+    <h3>⚡ هزینه‌های جانبی</h3>
+    <div class="extra-grid">
+      <div class="extra-item">
+        <label>📦 بسته‌بندی هر کیک (تومان)</label>
+        <input type="number" id="packaging" value="0">
+      </div>
+      <div class="extra-item">
+        <label>⚡ آب + برق + گاز هر کیک (تومان)</label>
+        <input type="number" id="utilities" value="0">
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-calc" onclick="calculate()">🧮 محاسبه قیمت</button>
+    <button class="btn-clear" onclick="clearAll()">🗑 پاک کردن</button>
+  </div>
+
+  <div id="result" class="result" style="display:none;"></div>
+  <div id="finalBox" class="final" style="display:none;"></div>
+</div>
+
+<!-- ===== نمای لیست کیک‌ها ===== -->
+<div id="listView" style="display:none;">
+  <div class="card">
+    <h3>📚 کیک‌های من</h3>
+    <div class="cake-list-grid" id="cakeList"></div>
+    <button class="add-cake-btn" onclick="addCake()">➕ کیک جدید</button>
+  </div>
+
+  <div class="card">
+    <h3>💾 پشتیبان‌گیری</h3>
+    <div class="empty-msg" style="padding:0 0 10px;text-align:right;color:#9d4d6f;">
+      داده‌ها (کیک‌ها، مالی، تنظیمات) رو توی یه فایل توی حافظه‌ی گوشی ذخیره کن یا از فایل قبلی برگردون.
+    </div>
+    <div class="save-area">
+      <button class="btn-save" onclick="saveBackup()">💾 ذخیره فایل پشتیبان</button>
+      <button class="btn-load" onclick="document.getElementById('loadFile').click()">📂 بازگردانی از فایل</button>
+    </div>
+    <input type="file" id="loadFile" accept=".json,.txt" style="display:none" onchange="loadBackup(event)">
+  </div>
+</div>
+
+<!-- ===== نمای مالی ===== -->
+<div id="financeView" style="display:none;">
+  <div class="card">
+    <h3>💰 خلاصه مالی</h3>
+    <div class="fin-summary" id="finSummary"></div>
+  </div>
+
+  <div class="card">
+    <h3>🧾 ثبت فروش</h3>
+    <div class="extra-grid">
+      <div class="extra-item">
+        <label>تاریخ (خودکار)</label>
+        <input type="date" id="saleDate">
+      </div>
+      <div class="extra-item">
+        <label>کیک</label>
+        <select id="saleCake"></select>
+      </div>
+      <div class="extra-item">
+        <label>تعداد فروخته‌شده</label>
+        <input type="number" id="saleQty" value="1" min="1">
+      </div>
+      <div class="extra-item">
+        <label>قیمت فروش هر عدد (تومان)</label>
+        <input type="number" id="salePrice" value="0">
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn-calc" onclick="addSale()">➕ ثبت فروش</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💸 هزینه تبلیغات</h3>
+    <div class="extra-grid">
+      <div class="extra-item">
+        <label>تاریخ</label>
+        <input type="date" id="adDate">
+      </div>
+      <div class="extra-item">
+        <label>مبلغ (تومان)</label>
+        <input type="number" id="adAmount" value="0">
+      </div>
+      <div class="extra-item">
+        <label>توضیح (اختیاری)</label>
+        <input type="text" id="adNote" placeholder="مثلاً اینستاگرام">
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn-calc" onclick="addAd()">➕ ثبت هزینه</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📋 لیست فروش‌ها</h3>
+    <div id="salesList"></div>
+  </div>
+
+  <div class="card">
+    <h3>📢 هزینه‌های تبلیغات</h3>
+    <div id="adsList"></div>
+  </div>
+
+  <div class="card">
+    <h3>📊 گزارش ماهانه</h3>
+    <button class="monthly-toggle" onclick="toggleMonthly()">نمایش گزارش ماهانه</button>
+    <div class="monthly-panel" id="monthlyPanel"></div>
+  </div>
+</div>
+
+<!-- مودال افزودن ماده جدید -->
+<div class="modal-overlay" id="addMatModal">
+  <div class="modal">
+    <h3>➕ افزودن ماده جدید</h3>
+    <label>اسم ماده چیه؟</label>
+    <input type="text" id="newMatName" placeholder="مثلاً گلاب، خامه، پسته...">
+    <label>واحدش چیه؟</label>
+    <div class="unit-choice">
+      <button type="button" class="unit-btn selected" id="unitKg" onclick="selectUnit('kg')">
+        ⚖️ کیلوگرم
+        <small>مصرف بر حسب گرم</small>
+      </button>
+      <button type="button" class="unit-btn" id="unitPiece" onclick="selectUnit('piece')">
+        🔢 عدد
+        <small>مصرف بر حسب عدد</small>
+      </button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeAddMaterial()">انصراف</button>
+      <button class="btn-calc" onclick="confirmAddMaterial()">افزودن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const defaultMaterials = [
+  { name: "آرد", emoji: "🌾", unit: "kg", fixed: true },
+  { name: "شکر", emoji: "🍬", unit: "kg", fixed: true },
+  { name: "تخم‌مرغ", emoji: "🥚", unit: "piece", fixed: true },
+  { name: "پودر نارگیل", emoji: "🥥", unit: "kg", fixed: true },
+  { name: "پودر بادام", emoji: "🌰", unit: "kg", fixed: true },
+  { name: "پودر کاکائو", emoji: "🍫", unit: "kg", fixed: true },
+  { name: "شکلات", emoji: "🍩", unit: "kg", fixed: true },
+  { name: "روغن", emoji: "🛢️", unit: "kg", fixed: true },
+  { name: "B.P", emoji: "🧂", unit: "kg", fixed: true },
+  { name: "نسکافه", emoji: "☕", unit: "kg", fixed: true },
+  { name: "وانیل", emoji: "🍦", unit: "kg", fixed: true },
+  { name: "کاغذ روغنی", emoji: "📄", unit: "piece", fixed: true }
+];
+
+let customMaterials = [];
+let materials = [];
+let cakes = [];
+let activeId = null;
+let sales = [];
+let ads = [];
+let selectedUnit = "kg";
+
+function todayStr() {
+  const d = new Date();
+  return d.toISOString().slice(0,10);
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem("doryana_custom_mats");
+    if (saved) customMaterials = JSON.parse(saved);
+  } catch(e) { customMaterials = []; }
+  materials = defaultMaterials.concat(customMaterials);
+
+  try {
+    const saved = localStorage.getItem("doryana_cakes");
+    if (saved) cakes = JSON.parse(saved);
+  } catch(e) { cakes = []; }
+  if (!Array.isArray(cakes) || cakes.length === 0) {
+    cakes = [{ id: Date.now(), name: "کیک اول", data: emptyData() }];
+  }
+  if (!activeId || !cakes.find(c => c.id === activeId)) {
+    activeId = cakes[0].id;
+  }
+  cakes.forEach(c => {
+    while (c.data.prices.length < materials.length) c.data.prices.push(0);
+    while (c.data.amounts.length < materials.length) c.data.amounts.push(0);
+  });
+
+  try {
+    const s = localStorage.getItem("doryana_sales");
+    if (s) sales = JSON.parse(s);
+  } catch(e) { sales = []; }
+  try {
+    const a = localStorage.getItem("doryana_ads");
+    if (a) ads = JSON.parse(a);
+  } catch(e) { ads = []; }
+}
+
+function emptyData() {
+  const d = { prices: [], amounts: [], packaging: 0, utilities: 0 };
+  materials.forEach(() => { d.prices.push(0); d.amounts.push(0); });
+  return d;
+}
+
+function saveCustomMats() { localStorage.setItem("doryana_custom_mats", JSON.stringify(customMaterials)); }
+function saveCakes() { localStorage.setItem("doryana_cakes", JSON.stringify(cakes)); }
+function saveSales() { localStorage.setItem("doryana_sales", JSON.stringify(sales)); }
+function saveAds() { localStorage.setItem("doryana_ads", JSON.stringify(ads)); }
+
+// ---- ناوبری بین نماها ----
+function showView(view) {
+  document.getElementById("cakeView").style.display = view === "cake" ? "block" : "none";
+  document.getElementById("listView").style.display = view === "list" ? "block" : "none";
+  document.getElementById("financeView").style.display = view === "fin" ? "block" : "none";
+  document.getElementById("navCake").classList.toggle("active", view === "cake");
+  document.getElementById("navList").classList.toggle("active", view === "list");
+  document.getElementById("navFin").classList.toggle("active", view === "fin");
+
+  if (view === "list") renderCakeList();
+  if (view === "fin") renderFinance();
+}
+
+// ---- مودال افزودن ماده ----
+function openAddMaterial() {
+  document.getElementById("newMatName").value = "";
+  selectedUnit = "kg";
+  selectUnit("kg");
+  document.getElementById("addMatModal").classList.add("open");
+  setTimeout(() => document.getElementById("newMatName").focus(), 100);
+}
+function closeAddMaterial() {
+  document.getElementById("addMatModal").classList.remove("open");
+}
+function selectUnit(unit) {
+  selectedUnit = unit;
+  document.getElementById("unitKg").classList.toggle("selected", unit === "kg");
+  document.getElementById("unitPiece").classList.toggle("selected", unit === "piece");
+}
+function confirmAddMaterial() {
+  const name = document.getElementById("newMatName").value.trim();
+  if (!name) { alert("لطفاً اسم ماده رو وارد کن"); return; }
+  customMaterials.push({ name, emoji: "🥄", unit: selectedUnit, fixed: false });
+  materials = defaultMaterials.concat(customMaterials);
+  saveCustomMats();
+  cakes.forEach(c => {
+    c.data.prices.push(0);
+    c.data.amounts.push(0);
+  });
+  saveCakes();
+  closeAddMaterial();
+  renderMaterials();
+  loadActive();
+}
+function removeCustomMaterial(index) {
+  const matIndex = defaultMaterials.length + index;
+  if (!confirm("این ماده حذف بشه؟ مقادیرش هم پاک می‌شن.")) return;
+  customMaterials.splice(index, 1);
+  materials = defaultMaterials.concat(customMaterials);
+  saveCustomMats();
+  cakes.forEach(c => {
+    c.data.prices.splice(matIndex, 1);
+    c.data.amounts.splice(matIndex, 1);
+  });
+  saveCakes();
+  renderMaterials();
+  loadActive();
+}
+
+// ---- رندر مواد ----
+function renderMaterials() {
+  const container = document.getElementById("materials");
+  container.innerHTML = "";
+  materials.forEach((m, i) => {
+    const isCustom = !m.fixed;
+    const removeBtn = isCustom
+      ? `<button class="remove-mat" onclick="removeCustomMaterial(${i - defaultMaterials.length})">✕</button>`
+      : "";
+    if (m.unit === "piece") {
+      container.innerHTML += `
+        <div class="mat-item">
+          ${removeBtn}
+          <label><span class="emoji">${m.emoji}</span>${m.name} — قیمت هر عدد</label>
+          <input type="number" id="price${i}" value="0" placeholder="تومان">
+          <label>تعداد مصرفی هر کیک (عدد)</label>
+          <input type="number" id="amount${i}" value="0" placeholder="عدد">
+        </div>
+      `;
+    } else {
+      container.innerHTML += `
+        <div class="mat-item">
+          ${removeBtn}
+          <label><span class="emoji">${m.emoji}</span>${m.name} — قیمت هر کیلو</label>
+          <input type="number" id="price${i}" value="0" placeholder="تومان">
+          <label>مقدار مصرفی هر کیک (گرم)</label>
+          <input type="number" id="amount${i}" value="0" placeholder="گرم">
+        </div>
+      `;
+    }
+  });
+  container.oninput = persistActive;
+}
+
+// ---- رندر لیست کیک‌ها ----
+function renderCakeList() {
+  const wrap = document.getElementById("cakeList");
+  wrap.innerHTML = "";
+  if (cakes.length === 0) {
+    wrap.innerHTML = `<div class="empty-msg">هنوز کیکی نساختی</div>`;
+    return;
+  }
+  cakes.forEach(c => {
+    const cost = cakeTotalCost(c);
+    const div = document.createElement("div");
+    div.className = "cake-card" + (c.id === activeId ? " active" : "");
+    div.innerHTML = `
+      <div class="cake-name">${c.name}</div>
+      <div class="cake-cost">قیمت تمام‌شده: ${cost.toLocaleString()} تومان</div>
+      <div class="cake-actions">
+        <button class="edit-btn" onclick="event.stopPropagation(); renameCake(${c.id})">✏️ تغییر اسم</button>
+        <button class="del-btn-cake" onclick="event.stopPropagation(); deleteCake(${c.id})">🗑 حذف</button>
+      </div>
+    `;
+    div.onclick = () => {
+      activeId = c.id;
+      saveCakes();
+      loadActive();
+      renderCakeList();
+      showView("cake");
+    };
+    wrap.appendChild(div);
+  });
+}
+
+function addCake() {
+  const name = prompt("اسم کیک جدید چیه؟", "کیک جدید");
+  if (name === null) return;
+  const c = { id: Date.now(), name: name.trim() || "کیک جدید", data: emptyData() };
+  cakes.push(c);
+  activeId = c.id;
+  saveCakes();
+  renderCakeList();
+  loadActive();
+  showView("cake");
+}
+
+function renameCake(id) {
+  const c = cakes.find(x => x.id === id);
+  if (!c) return;
+  const name = prompt("اسم جدید کیک:", c.name);
+  if (name === null) return;
+  c.name = name.trim() || c.name;
+  saveCakes();
+  renderCakeList();
+  updateCurrentCakeBar();
+  renderFinance();
+}
+
+function deleteCake(id) {
+  if (cakes.length <= 1) { alert("حداقل یه کیک باید بمونه"); return; }
+  if (!confirm("این کیک حذف بشه؟")) return;
+  cakes = cakes.filter(c => c.id !== id);
+  if (activeId === id) activeId = cakes[0].id;
+  saveCakes();
+  renderCakeList();
+  loadActive();
+}
+
+function updateCurrentCakeBar() {
+  const c = cakes.find(x => x.id === activeId);
+  document.getElementById("currentCakeName").textContent = c ? c.name : "—";
+}
+
+function collectData() {
+  const d = emptyData();
+  materials.forEach((m, i) => {
+    const p = document.getElementById("price"+i);
+    const a = document.getElementById("amount"+i);
+    d.prices[i] = p ? parseFloat(p.value) || 0 : 0;
+    d.amounts[i] = a ? parseFloat(a.value) || 0 : 0;
+  });
+  d.packaging = parseFloat(document.getElementById("packaging").value) || 0;
+  d.utilities = parseFloat(document.getElementById("utilities").value) || 0;
+  return d;
+}
+
+function loadActive() {
+  const c = cakes.find(x => x.id === activeId);
+  if (!c) return;
+  while (c.data.prices.length < materials.length) c.data.prices.push(0);
+  while (c.data.amounts.length < materials.length) c.data.amounts.push(0);
+  materials.forEach((m, i) => {
+    const p = document.getElementById("price"+i);
+    const a = document.getElementById("amount"+i);
+    if (p) p.value = c.data.prices[i] || 0;
+    if (a) a.value = c.data.amounts[i] || 0;
+  });
+  document.getElementById("packaging").value = c.data.packaging || 0;
+  document.getElementById("utilities").value = c.data.utilities || 0;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("finalBox").style.display = "none";
+  updateCurrentCakeBar();
+}
+
+function persistActive() {
+  const c = cakes.find(x => x.id === activeId);
+  if (!c) return;
+  c.data = collectData();
+  saveCakes();
+}
+
+document.getElementById("packaging").addEventListener("input", persistActive);
+document.getElementById("utilities").addEventListener("input", persistActive);
+
+// ---- محاسبه ----
+function cakeTotalCost(cake) {
+  let total = 0;
+  materials.forEach((m, i) => {
+    const price = cake.data.prices[i] || 0;
+    const amount = cake.data.amounts[i] || 0;
+    if (m.unit === "piece") total += price * amount;
+    else total += (price / 1000) * amount;
+  });
+  total += cake.data.packaging || 0;
+  total += cake.data.utilities || 0;
+  return total;
+}
+
+function calculate() {
+  persistActive();
+  let totalMaterial = 0;
+  let details = "";
+
+  materials.forEach((m, i) => {
+    const price = parseFloat(document.getElementById("price"+i).value) || 0;
+    const amount = parseFloat(document.getElementById("amount"+i).value) || 0;
+    let cost, formula;
+
+    if (m.unit === "piece") {
+      cost = price * amount;
+      formula = `${price.toLocaleString()} × ${amount} = ${cost.toLocaleString()}`;
+    } else {
+      const perGram = price / 1000;
+      cost = perGram * amount;
+      formula = `(${price.toLocaleString()} ÷ 1000) × ${amount} = ${cost.toLocaleString()}`;
+    }
+
+    totalMaterial += cost;
+    details += `
+      <div class="cost-row">
+        <span class="name">${m.emoji} ${m.name}</span>
+        <span class="val">${cost.toLocaleString()} تومان</span>
+      </div>
+      <div class="formula">${formula}</div>
+    `;
+  });
+
+  const packaging = parseFloat(document.getElementById("packaging").value) || 0;
+  const utilities = parseFloat(document.getElementById("utilities").value) || 0;
+  const total = totalMaterial + packaging + utilities;
+  const pct = (v) => total > 0 ? (v / total * 100) : 0;
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML = `
+    <h3 style="margin-top:0;color:#be185d;font-size:16px;">📋 ریز هزینه‌ها</h3>
+    ${details}
+    <div class="cost-row" style="margin-top:8px;border-top:2px solid #fce7f3;padding-top:12px;">
+      <span class="name">📦 بسته‌بندی</span>
+      <span class="val">${packaging.toLocaleString()} تومان</span>
+    </div>
+    <div class="cost-row">
+      <span class="name">⚡ آب + برق + گاز</span>
+      <span class="val">${utilities.toLocaleString()} تومان</span>
+    </div>
+    <div class="bar">
+      <span style="width:${pct(totalMaterial)}%;background:#ec4899;"></span>
+      <span style="width:${pct(packaging)}%;background:#f472b6;"></span>
+      <span style="width:${pct(utilities)}%;background:#a855f7;"></span>
+    </div>
+  `;
+
+  document.getElementById("finalBox").style.display = "block";
+  document.getElementById("finalBox").innerHTML = `
+    <div class="label">💰 قیمت تمام‌شده هر کیک</div>
+    <div class="amount">${total.toLocaleString()} تومان</div>
+    <small>جمع مواد + بسته‌بندی + آب/برق/گاز</small>
+  `;
+}
+
+function clearAll() {
+  materials.forEach((m, i) => {
+    document.getElementById("price"+i).value = 0;
+    document.getElementById("amount"+i).value = 0;
+  });
+  document.getElementById("packaging").value = 0;
+  document.getElementById("utilities").value = 0;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("finalBox").style.display = "none";
+  persistActive();
+}
+
+// ---- بخش مالی ----
+function fillCakeSelect() {
+  const sel = document.getElementById("saleCake");
+  sel.innerHTML = "";
+  cakes.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = c.name;
+    sel.appendChild(opt);
+  });
+}
+
+function addSale() {
+  const date = document.getElementById("saleDate").value || todayStr();
+  const cakeId = parseInt(document.getElementById("saleCake").value);
+  const qty = parseFloat(document.getElementById("saleQty").value) || 0;
+  const price = parseFloat(document.getElementById("salePrice").value) || 0;
+
+  if (qty <= 0) { alert("تعداد باید بیشتر از صفر باشه"); return; }
+  const cake = cakes.find(c => c.id === cakeId);
+  if (!cake) { alert("کیک انتخاب نشده"); return; }
+
+  const unitCost = cakeTotalCost(cake);
+  const profit = (price - unitCost) * qty;
+
+  sales.push({
+    id: Date.now(), date, cakeId, cakeName: cake.name,
+    qty, price, unitCost, profit
+  });
+  saveSales();
+  document.getElementById("saleQty").value = 1;
+  document.getElementById("salePrice").value = 0;
+  renderFinance();
+}
+
+function addAd() {
+  const date = document.getElementById("adDate").value || todayStr();
+  const amount = parseFloat(document.getElementById("adAmount").value) || 0;
+  const note = document.getElementById("adNote").value.trim();
+  if (amount <= 0) { alert("مبلغ باید بیشتر از صفر باشه"); return; }
+  ads.push({ id: Date.now(), date, amount, note });
+  saveAds();
+  document.getElementById("adAmount").value = 0;
+  document.getElementById("adNote").value = "";
+  renderFinance();
+}
+
+function deleteSale(id) {
+  if (!confirm("این فروش حذف بشه؟")) return;
+  sales = sales.filter(s => s.id !== id);
+  saveSales();
+  renderFinance();
+}
+
+function deleteAd(id) {
+  if (!confirm("این هزینه حذف بشه؟")) return;
+  ads = ads.filter(a => a.id !== id);
+  saveAds();
+  renderFinance();
+}
+
+function renderFinance() {
+  fillCakeSelect();
+  document.getElementById("saleDate").value = todayStr();
+  document.getElementById("adDate").value = todayStr();
+
+  const totalRevenue = sales.reduce((s, x) => s + x.price * x.qty, 0);
+  const totalCost = sales.reduce((s, x) => s + x.unitCost * x.qty, 0);
+  const totalProfit = totalRevenue - totalCost;
+  const totalAd = ads.reduce((s, x) => s + x.amount, 0);
+  const netProfit = totalProfit - totalAd;
+
+  document.getElementById("finSummary").innerHTML = `
+    <div class="fin-box"><div class="lbl">💵 درآمد کل</div><div class="num">${totalRevenue.toLocaleString()}</div></div>
+    <div class="fin-box"><div class="lbl">🧾 هزینه تولید</div><div class="num">${totalCost.toLocaleString()}</div></div>
+    <div class="fin-box"><div class="lbl">📢 تبلیغات</div><div class="num">${totalAd.toLocaleString()}</div></div>
+    <div class="fin-box ${netProfit >= 0 ? 'profit' : 'loss'}"><div class="lbl">💰 سود خالص</div><div class="num">${netProfit.toLocaleString()}</div></div>
+  `;
+
+  const salesList = document.getElementById("salesList");
+  if (sales.length === 0) {
+    salesList.innerHTML = `<div class="empty-msg">هنوز فروشی ثبت نشده</div>`;
+  } else {
+    salesList.innerHTML = "";
+    [...sales].reverse().forEach(s => {
+      const row = document.createElement("div");
+      row.className = "sale-row";
+      row.innerHTML = `
+        <div class="info">
+          <b>${s.cakeName}</b> × ${s.qty}
+          <small>${s.date} — فروش هر عدد: ${s.price.toLocaleString()} — تمام‌شده: ${s.unitCost.toLocaleString()}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="profit ${s.profit < 0 ? 'neg' : ''}">${s.profit.toLocaleString()} تومان</span>
+          <button class="del-btn" onclick="deleteSale(${s.id})">حذف</button>
+        </div>
+      `;
+      salesList.appendChild(row);
+    });
+  }
+
+  const adsList = document.getElementById("adsList");
+  if (ads.length === 0) {
+    adsList.innerHTML = `<div class="empty-msg">هزینه تبلیغاتی ثبت نشده</div>`;
+  } else {
+    adsList.innerHTML = "";
+    [...ads].reverse().forEach(a => {
+      const row = document.createElement("div");
+      row.className = "sale-row";
+      row.innerHTML = `
+        <div class="info">
+          <b>${a.amount.toLocaleString()} تومان</b>
+          ${a.note ? `<small>${a.date} — ${a.note}</small>` : `<small>${a.date}</small>`}
+        </div>
+        <button class="del-btn" onclick="deleteAd(${a.id})">حذف</button>
+      `;
+      adsList.appendChild(row);
+    });
+  }
+
+  renderMonthly();
+}
+
+function toggleMonthly() {
+  document.getElementById("monthlyPanel").classList.toggle("open");
+}
+
+function renderMonthly() {
+  const panel = document.getElementById("monthlyPanel");
+  const map = {};
+  sales.forEach(s => {
+    const m = s.date.slice(0,7);
+    if (!map[m]) map[m] = { revenue: 0, cost: 0, profit: 0 };
+    map[m].revenue += s.price * s.qty;
+    map[m].cost += s.unitCost * s.qty;
+    map[m].profit += s.profit;
+  });
+  ads.forEach(a => {
+    const m = a.date.slice(0,7);
+    if (!map[m]) map[m] = { revenue: 0, cost: 0, profit: 0, ad: 0 };
+    map[m].ad = (map[m].ad || 0) + a.amount;
+  });
+
+  const months = Object.keys(map).sort().reverse();
+  if (months.length === 0) {
+    panel.innerHTML = `<div class="empty-msg">هنوز داده‌ای برای گزارش ماهانه نیست</div>`;
+    return;
+  }
+
+  panel.innerHTML = "";
+  months.forEach(m => {
+    const d = map[m];
+    const net = d.profit - (d.ad || 0);
+    const row = document.createElement("div");
+    row.className = "month-row";
+    row.innerHTML = `
+      <div>
+        <div class="m">${m}</div>
+        <div style="font-size:11px;color:#b3899b;">
+          درآمد: ${d.revenue.toLocaleString()} | هزینه: ${d.cost.toLocaleString()} | تبلیغات: ${(d.ad||0).toLocaleString()}
+        </div>
+      </div>
+      <div class="p ${net < 0 ? 'neg' : ''}">${net.toLocaleString()} تومان</div>
+    `;
+    panel.appendChild(row);
+  });
+}
+
+// ---- پشتیبان‌گیری ----
+function saveBackup() {
+  const backup = {
+    version: 1,
+    date: new Date().toISOString(),
+    customMaterials,
+    cakes,
+    sales,
+    ads
+  };
+  const dataStr = JSON.stringify(backup, null, 2);
+  const blob = new Blob([dataStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const now = new Date();
+  const fname = `Doryana-backup-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.json`;
+  a.href = url;
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  alert("فایل پشتیبان ذخیره شد ✅\nاسم فایل: " + fname);
+}
+
+function loadBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.cakes || !Array.isArray(data.cakes)) {
+        alert("فایل معتبر نیست ❌");
+        return;
+      }
+      if (!confirm("داده‌های فعلی با فایل پشتیبان جایگزین بشن؟")) return;
+      customMaterials = data.customMaterials || [];
+      cakes = data.cakes;
+      sales = data.sales || [];
+      ads = data.ads || [];
+      materials = defaultMaterials.concat(customMaterials);
+      activeId = cakes.length ? cakes[0].id : null;
+      saveCustomMats();
+      saveCakes();
+      saveSales();
+      saveAds();
+      renderMaterials();
+      loadActive();
+      renderCakeList();
+      renderFinance();
+      alert("بازگردانی با موفقیت انجام شد ✅");
+    } catch(err) {
+      alert("خطا در خوندن فایل ❌");
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+document.getElementById("addMatModal").addEventListener("click", (e) => {
+  if (e.target.id === "addMatModal") closeAddMaterial();
+});
+
+// ---- شروع ----
+loadData();
+renderMaterials();
+loadActive();
+renderCakeList();
+renderFinance();
+showView("cake");
+</script>
+
+</body>
+</html>
