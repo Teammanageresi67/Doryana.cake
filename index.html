@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -202,21 +201,37 @@
   .fin-box.profit .num { color: #16a34a; }
   .fin-box.loss .num { color: #dc2626; }
   .sale-row {
-    display: flex; justify-content: space-between;
-    align-items: center; padding: 10px 0;
+    padding: 10px 0;
     border-bottom: 1px dashed #fce7f3; font-size: 13px;
+    cursor: pointer;
   }
   .sale-row:last-child { border-bottom: none; }
-  .sale-row .info { color: #6b3a4d; }
+  .sale-main {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sale-row .info { color: #6b3a4d; flex: 1; }
   .sale-row .info small { display: block; color: #b3899b; font-size: 11px; }
   .sale-row .profit { font-weight: 700; color: #16a34a; }
   .sale-row .profit.neg { color: #dc2626; }
-  .sale-row .del-btn {
+  .sale-row .del-btn, .sale-row .edit-sale-btn {
     background: #fdf2f8; color: #be185d;
     border: 1px solid #fbcfe8; border-radius: 8px;
     padding: 4px 8px; font-size: 12px;
-    cursor: pointer; margin-right: 8px; flex: 0 0 auto;
+    cursor: pointer; margin-right: 6px; flex: 0 0 auto;
   }
+  .sale-details {
+    display: none;
+    margin-top: 8px;
+    background: #fdf2f8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #6b3a4d;
+    border: 1px dashed #fbcfe8;
+  }
+  .sale-details.open { display: block; }
+  .sale-details .line { padding: 3px 0; }
+  .sale-details .line b { color: #be185d; }
   .monthly-toggle {
     background: #fdf2f8; color: #be185d;
     border: 1.5px dashed #fbcfe8; border-radius: 12px;
@@ -239,8 +254,6 @@
     text-align: center; color: #b3899b;
     font-size: 13px; padding: 20px 0;
   }
-
-  /* لیست کیک‌ها */
   .cake-list-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -287,8 +300,6 @@
     background: linear-gradient(135deg, #ec4899, #be185d);
     color: #fff; padding: 13px; font-size: 15px;
   }
-
-  /* مودال */
   .modal-overlay {
     position: fixed; inset: 0;
     background: rgba(30, 10, 20, 0.75);
@@ -337,18 +348,56 @@
   .btn-cancel {
     background: #fdf2f8; color: #be185d; border: 1.5px solid #fbcfe8;
   }
-  .save-area {
-    display: flex; gap: 10px; margin-top: 14px;
+  .save-area { display: flex; gap: 10px; margin-top: 14px; }
+  .save-area button { flex: 1; padding: 12px; font-size: 13px; border-radius: 12px; }
+  .btn-save { background: #fff; color: #be185d; border: 1.5px solid #fbcfe8; }
+  .btn-load { background: #fff; color: #be185d; border: 1.5px solid #fbcfe8; }
+
+  .sale-type-choice {
+    display: flex; gap: 10px; margin-bottom: 14px;
   }
-  .save-area button {
-    flex: 1; padding: 12px; font-size: 13px; border-radius: 12px;
+  .sale-type-btn {
+    flex: 1; padding: 12px 8px; border-radius: 12px;
+    border: 2px solid #fbcfe8; background: #fdf2f8;
+    color: #9d4d6f; font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer; transition: all .15s; text-align: center;
   }
-  .btn-save {
-    background: #fff; color: #be185d; border: 1.5px solid #fbcfe8;
+  .sale-type-btn.selected {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 12px rgba(236,72,153,0.3);
   }
-  .btn-load {
-    background: #fff; color: #be185d; border: 1.5px solid #fbcfe8;
+  .sale-type-btn small { display: block; font-size: 10px; font-weight: 400; opacity: .85; margin-top: 2px; }
+  .unit-count-box {
+    display: none;
+    background: #fdf2f8;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px dashed #fbcfe8;
   }
+  .unit-count-box.show { display: block; }
+  .unit-count-box label {
+    display: block; font-size: 12px; color: #9d4d6f;
+    margin-bottom: 5px; font-weight: 600;
+  }
+  .units-per-recipe-box {
+    background: #fdf2f8;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px dashed #fbcfe8;
+  }
+  .units-per-recipe-box label {
+    display: block; font-size: 12px; color: #9d4d6f;
+    margin-bottom: 5px; font-weight: 600;
+  }
+  .hint {
+    font-size: 11px; color: #b3899b; margin-top: 2px;
+  }
+  /* مودال ویرایش فروش */
+  .edit-form-row { margin-bottom: 12px; }
+  .edit-form-row label { font-size: 12px; }
 </style>
 </head>
 <body>
@@ -394,6 +443,15 @@
         <label>⚡ آب + برق + گاز هر کیک (تومان)</label>
         <input type="number" id="utilities" value="0">
       </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔢 تعداد واحد در هر دستور</h3>
+    <div class="units-per-recipe-box">
+      <label>این دستور چند عدد/برش درمیاد؟</label>
+      <input type="number" id="unitsPerRecipe" value="1" min="1" step="1">
+      <div class="hint">اگه کیک کامله ۱ بذار. اگه کوکی یا برشه، تعدادش رو بذار (مثلاً ۱۰).</div>
     </div>
   </div>
 
@@ -443,17 +501,37 @@
       </div>
       <div class="extra-item">
         <label>کیک</label>
-        <select id="saleCake"></select>
-      </div>
-      <div class="extra-item">
-        <label>تعداد فروخته‌شده</label>
-        <input type="number" id="saleQty" value="1" min="1">
-      </div>
-      <div class="extra-item">
-        <label>قیمت فروش هر عدد (تومان)</label>
-        <input type="number" id="salePrice" value="0">
+        <select id="saleCake" onchange="updateSalePreview()"></select>
       </div>
     </div>
+
+    <div class="extra-item">
+      <label>نوع فروش</label>
+      <div class="sale-type-choice">
+        <button type="button" class="sale-type-btn selected" id="typeWhole" onclick="selectSaleType('whole')">
+          🎂 کیک کامل
+          <small>یه کیک کامل</small>
+        </button>
+        <button type="button" class="sale-type-btn" id="typeUnit" onclick="selectSaleType('unit')">
+          🔢 عددی / برشی
+          <small>کوکی، برش و...</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="extra-grid">
+      <div class="extra-item">
+        <label id="salePriceLabel">قیمت فروش هر کیک (تومان)</label>
+        <input type="number" id="salePrice" value="0" oninput="updateSalePreview()">
+      </div>
+      <div class="extra-item">
+        <label id="saleQtyLabel">تعداد فروخته‌شده</label>
+        <input type="number" id="saleQty" value="1" min="1" oninput="updateSalePreview()">
+      </div>
+    </div>
+
+    <div id="salePreview" class="formula" style="margin-top:6px;"></div>
+
     <div class="btn-row" style="margin-top:8px;">
       <button class="btn-calc" onclick="addSale()">➕ ثبت فروش</button>
     </div>
@@ -482,6 +560,7 @@
 
   <div class="card">
     <h3>📋 لیست فروش‌ها</h3>
+    <div class="hint" style="margin-bottom:10px;">روی هر فروش بزن تا جزئیات محاسبه‌اش رو ببینی</div>
     <div id="salesList"></div>
   </div>
 
@@ -521,6 +600,40 @@
   </div>
 </div>
 
+<!-- مودال ویرایش فروش -->
+<div class="modal-overlay" id="editSaleModal">
+  <div class="modal">
+    <h3>✏️ ویرایش فروش</h3>
+    <div class="edit-form-row">
+      <label>تاریخ</label>
+      <input type="date" id="editSaleDate">
+    </div>
+    <div class="edit-form-row">
+      <label>کیک</label>
+      <select id="editSaleCake"></select>
+    </div>
+    <div class="edit-form-row">
+      <label>نوع فروش</label>
+      <select id="editSaleType">
+        <option value="whole">🎂 کیک کامل</option>
+        <option value="unit">🔢 عددی / برشی</option>
+      </select>
+    </div>
+    <div class="edit-form-row">
+      <label>قیمت فروش هر واحد (تومان)</label>
+      <input type="number" id="editSalePrice" value="0">
+    </div>
+    <div class="edit-form-row">
+      <label>تعداد فروخته‌شده</label>
+      <input type="number" id="editSaleQty" value="1" min="1">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeEditSale()">انصراف</button>
+      <button class="btn-calc" onclick="saveEditSale()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const defaultMaterials = [
   { name: "آرد", emoji: "🌾", unit: "kg", fixed: true },
@@ -544,6 +657,8 @@ let activeId = null;
 let sales = [];
 let ads = [];
 let selectedUnit = "kg";
+let selectedSaleType = "whole";
+let editingSaleId = null;
 
 function todayStr() {
   const d = new Date();
@@ -562,12 +677,13 @@ function loadData() {
     if (saved) cakes = JSON.parse(saved);
   } catch(e) { cakes = []; }
   if (!Array.isArray(cakes) || cakes.length === 0) {
-    cakes = [{ id: Date.now(), name: "کیک اول", data: emptyData() }];
+    cakes = [{ id: Date.now(), name: "کیک اول", unitsPerRecipe: 1, data: emptyData() }];
   }
   if (!activeId || !cakes.find(c => c.id === activeId)) {
     activeId = cakes[0].id;
   }
   cakes.forEach(c => {
+    if (!c.unitsPerRecipe || c.unitsPerRecipe < 1) c.unitsPerRecipe = 1;
     while (c.data.prices.length < materials.length) c.data.prices.push(0);
     while (c.data.amounts.length < materials.length) c.data.amounts.push(0);
   });
@@ -593,7 +709,6 @@ function saveCakes() { localStorage.setItem("doryana_cakes", JSON.stringify(cake
 function saveSales() { localStorage.setItem("doryana_sales", JSON.stringify(sales)); }
 function saveAds() { localStorage.setItem("doryana_ads", JSON.stringify(ads)); }
 
-// ---- ناوبری بین نماها ----
 function showView(view) {
   document.getElementById("cakeView").style.display = view === "cake" ? "block" : "none";
   document.getElementById("listView").style.display = view === "list" ? "block" : "none";
@@ -606,7 +721,6 @@ function showView(view) {
   if (view === "fin") renderFinance();
 }
 
-// ---- مودال افزودن ماده ----
 function openAddMaterial() {
   document.getElementById("newMatName").value = "";
   selectedUnit = "kg";
@@ -652,7 +766,6 @@ function removeCustomMaterial(index) {
   loadActive();
 }
 
-// ---- رندر مواد ----
 function renderMaterials() {
   const container = document.getElementById("materials");
   container.innerHTML = "";
@@ -667,7 +780,7 @@ function renderMaterials() {
           ${removeBtn}
           <label><span class="emoji">${m.emoji}</span>${m.name} — قیمت هر عدد</label>
           <input type="number" id="price${i}" value="0" placeholder="تومان">
-          <label>تعداد مصرفی هر کیک (عدد)</label>
+          <label>تعداد مصرفی هر دستور (عدد)</label>
           <input type="number" id="amount${i}" value="0" placeholder="عدد">
         </div>
       `;
@@ -677,7 +790,7 @@ function renderMaterials() {
           ${removeBtn}
           <label><span class="emoji">${m.emoji}</span>${m.name} — قیمت هر کیلو</label>
           <input type="number" id="price${i}" value="0" placeholder="تومان">
-          <label>مقدار مصرفی هر کیک (گرم)</label>
+          <label>مقدار مصرفی هر دستور (گرم)</label>
           <input type="number" id="amount${i}" value="0" placeholder="گرم">
         </div>
       `;
@@ -686,7 +799,6 @@ function renderMaterials() {
   container.oninput = persistActive;
 }
 
-// ---- رندر لیست کیک‌ها ----
 function renderCakeList() {
   const wrap = document.getElementById("cakeList");
   wrap.innerHTML = "";
@@ -696,11 +808,17 @@ function renderCakeList() {
   }
   cakes.forEach(c => {
     const cost = cakeTotalCost(c);
+    const units = c.unitsPerRecipe || 1;
+    const unitCost = cost / units;
     const div = document.createElement("div");
     div.className = "cake-card" + (c.id === activeId ? " active" : "");
+    let costLine = `قیمت کل دستور: ${cost.toLocaleString()} تومان`;
+    if (units > 1) {
+      costLine += `<br>هر واحد (${units} عدد): ${unitCost.toLocaleString()} تومان`;
+    }
     div.innerHTML = `
       <div class="cake-name">${c.name}</div>
-      <div class="cake-cost">قیمت تمام‌شده: ${cost.toLocaleString()} تومان</div>
+      <div class="cake-cost">${costLine}</div>
       <div class="cake-actions">
         <button class="edit-btn" onclick="event.stopPropagation(); renameCake(${c.id})">✏️ تغییر اسم</button>
         <button class="del-btn-cake" onclick="event.stopPropagation(); deleteCake(${c.id})">🗑 حذف</button>
@@ -720,7 +838,7 @@ function renderCakeList() {
 function addCake() {
   const name = prompt("اسم کیک جدید چیه؟", "کیک جدید");
   if (name === null) return;
-  const c = { id: Date.now(), name: name.trim() || "کیک جدید", data: emptyData() };
+  const c = { id: Date.now(), name: name.trim() || "کیک جدید", unitsPerRecipe: 1, data: emptyData() };
   cakes.push(c);
   activeId = c.id;
   saveCakes();
@@ -782,6 +900,7 @@ function loadActive() {
   });
   document.getElementById("packaging").value = c.data.packaging || 0;
   document.getElementById("utilities").value = c.data.utilities || 0;
+  document.getElementById("unitsPerRecipe").value = c.unitsPerRecipe || 1;
   document.getElementById("result").style.display = "none";
   document.getElementById("finalBox").style.display = "none";
   updateCurrentCakeBar();
@@ -791,13 +910,15 @@ function persistActive() {
   const c = cakes.find(x => x.id === activeId);
   if (!c) return;
   c.data = collectData();
+  const upr = parseFloat(document.getElementById("unitsPerRecipe").value) || 1;
+  c.unitsPerRecipe = upr < 1 ? 1 : upr;
   saveCakes();
 }
 
 document.getElementById("packaging").addEventListener("input", persistActive);
 document.getElementById("utilities").addEventListener("input", persistActive);
+document.getElementById("unitsPerRecipe").addEventListener("input", persistActive);
 
-// ---- محاسبه ----
 function cakeTotalCost(cake) {
   let total = 0;
   materials.forEach((m, i) => {
@@ -844,6 +965,19 @@ function calculate() {
   const utilities = parseFloat(document.getElementById("utilities").value) || 0;
   const total = totalMaterial + packaging + utilities;
   const pct = (v) => total > 0 ? (v / total * 100) : 0;
+  const units = parseFloat(document.getElementById("unitsPerRecipe").value) || 1;
+  const unitCost = total / units;
+
+  let unitLine = "";
+  if (units > 1) {
+    unitLine = `
+      <div class="cost-row" style="margin-top:8px;border-top:2px solid #fce7f3;padding-top:12px;">
+        <span class="name">🔢 قیمت هر واحد</span>
+        <span class="val">${unitCost.toLocaleString()} تومان</span>
+      </div>
+      <div class="formula">${total.toLocaleString()} ÷ ${units} = ${unitCost.toLocaleString()}</div>
+    `;
+  }
 
   document.getElementById("result").style.display = "block";
   document.getElementById("result").innerHTML = `
@@ -862,13 +996,14 @@ function calculate() {
       <span style="width:${pct(packaging)}%;background:#f472b6;"></span>
       <span style="width:${pct(utilities)}%;background:#a855f7;"></span>
     </div>
+    ${unitLine}
   `;
 
   document.getElementById("finalBox").style.display = "block";
   document.getElementById("finalBox").innerHTML = `
-    <div class="label">💰 قیمت تمام‌شده هر کیک</div>
+    <div class="label">💰 قیمت تمام‌شده هر دستور</div>
     <div class="amount">${total.toLocaleString()} تومان</div>
-    <small>جمع مواد + بسته‌بندی + آب/برق/گاز</small>
+    ${units > 1 ? `<small>هر واحد: ${unitCost.toLocaleString()} تومان (${units} واحد در دستور)</small>` : `<small>جمع مواد + بسته‌بندی + آب/برق/گاز</small>`}
   `;
 }
 
@@ -884,7 +1019,38 @@ function clearAll() {
   persistActive();
 }
 
-// ---- بخش مالی ----
+// ---- نوع فروش ----
+function selectSaleType(type) {
+  selectedSaleType = type;
+  document.getElementById("typeWhole").classList.toggle("selected", type === "whole");
+  document.getElementById("typeUnit").classList.toggle("selected", type === "unit");
+  updateSalePreview();
+}
+
+function updateSalePreview() {
+  const cakeId = parseInt(document.getElementById("saleCake").value);
+  const cake = cakes.find(c => c.id === cakeId);
+  if (!cake) {
+    document.getElementById("salePreview").textContent = "";
+    return;
+  }
+  const totalCost = cakeTotalCost(cake);
+  const units = cake.unitsPerRecipe || 1;
+  const unitCost = totalCost / units;
+
+  if (selectedSaleType === "unit") {
+    document.getElementById("salePriceLabel").textContent = "قیمت فروش هر عدد/برش (تومان)";
+    document.getElementById("saleQtyLabel").textContent = "تعداد فروخته‌شده (عدد/برش)";
+    document.getElementById("salePreview").innerHTML =
+      `تمام‌شده هر واحد: ${totalCost.toLocaleString()} ÷ ${units} = ${unitCost.toLocaleString()} تومان`;
+  } else {
+    document.getElementById("salePriceLabel").textContent = "قیمت فروش هر کیک (تومان)";
+    document.getElementById("saleQtyLabel").textContent = "تعداد فروخته‌شده";
+    document.getElementById("salePreview").innerHTML =
+      `تمام‌شده کیک کامل: ${totalCost.toLocaleString()} تومان`;
+  }
+}
+
 function fillCakeSelect() {
   const sel = document.getElementById("saleCake");
   sel.innerHTML = "";
@@ -906,11 +1072,14 @@ function addSale() {
   const cake = cakes.find(c => c.id === cakeId);
   if (!cake) { alert("کیک انتخاب نشده"); return; }
 
-  const unitCost = cakeTotalCost(cake);
+  const totalCost = cakeTotalCost(cake);
+  const units = cake.unitsPerRecipe || 1;
+  const unitCost = selectedSaleType === "unit" ? totalCost / units : totalCost;
   const profit = (price - unitCost) * qty;
 
   sales.push({
     id: Date.now(), date, cakeId, cakeName: cake.name,
+    type: selectedSaleType, unitsPerRecipe: units,
     qty, price, unitCost, profit
   });
   saveSales();
@@ -945,10 +1114,73 @@ function deleteAd(id) {
   renderFinance();
 }
 
+// ---- ویرایش فروش ----
+function openEditSale(id) {
+  const s = sales.find(x => x.id === id);
+  if (!s) return;
+  editingSaleId = id;
+  document.getElementById("editSaleDate").value = s.date;
+  const cakeSel = document.getElementById("editSaleCake");
+  cakeSel.innerHTML = "";
+  cakes.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = c.name;
+    cakeSel.appendChild(opt);
+  });
+  cakeSel.value = s.cakeId;
+  document.getElementById("editSaleType").value = s.type || "whole";
+  document.getElementById("editSalePrice").value = s.price;
+  document.getElementById("editSaleQty").value = s.qty;
+  document.getElementById("editSaleModal").classList.add("open");
+}
+
+function closeEditSale() {
+  document.getElementById("editSaleModal").classList.remove("open");
+  editingSaleId = null;
+}
+
+function saveEditSale() {
+  const s = sales.find(x => x.id === editingSaleId);
+  if (!s) return;
+  const newCakeId = parseInt(document.getElementById("editSaleCake").value);
+  const newCake = cakes.find(c => c.id === newCakeId);
+  if (!newCake) { alert("کیک معتبر نیست"); return; }
+  const date = document.getElementById("editSaleDate").value || todayStr();
+  const type = document.getElementById("editSaleType").value;
+  const price = parseFloat(document.getElementById("editSalePrice").value) || 0;
+  const qty = parseFloat(document.getElementById("editSaleQty").value) || 0;
+  if (qty <= 0) { alert("تعداد باید بیشتر از صفر باشه"); return; }
+
+  const totalCost = cakeTotalCost(newCake);
+  const units = newCake.unitsPerRecipe || 1;
+  const unitCost = type === "unit" ? totalCost / units : totalCost;
+
+  s.date = date;
+  s.cakeId = newCakeId;
+  s.cakeName = newCake.name;
+  s.type = type;
+  s.unitsPerRecipe = units;
+  s.price = price;
+  s.qty = qty;
+  s.unitCost = unitCost;
+  s.profit = (price - unitCost) * qty;
+
+  saveSales();
+  closeEditSale();
+  renderFinance();
+}
+
+function toggleSaleDetails(id) {
+  const el = document.getElementById("sale-details-" + id);
+  if (el) el.classList.toggle("open");
+}
+
 function renderFinance() {
   fillCakeSelect();
   document.getElementById("saleDate").value = todayStr();
   document.getElementById("adDate").value = todayStr();
+  updateSalePreview();
 
   const totalRevenue = sales.reduce((s, x) => s + x.price * x.qty, 0);
   const totalCost = sales.reduce((s, x) => s + x.unitCost * x.qty, 0);
@@ -971,16 +1203,43 @@ function renderFinance() {
     [...sales].reverse().forEach(s => {
       const row = document.createElement("div");
       row.className = "sale-row";
+
+      const isUnit = s.type === "unit";
+      const typeText = isUnit ? `عددی/برشی (از ${s.unitsPerRecipe} عدد)` : "کامل";
+      const rowProfit = (s.price - s.unitCost) * s.qty;
+
+      let detailsHtml = "";
+      if (isUnit) {
+        detailsHtml = `
+          <div class="line"><b>فرمول تمام‌شده هر واحد:</b> قیمت کل دستور ÷ تعداد واحد</div>
+          <div class="line">تمام‌شده هر واحد: <b>${s.unitCost.toLocaleString()} تومان</b> (از ${s.unitsPerRecipe} عدد)</div>
+          <div class="line"><b>فرمول سود:</b> (قیمت فروش هر واحد − تمام‌شده هر واحد) × تعداد فروش</div>
+          <div class="line">(${s.price.toLocaleString()} − ${s.unitCost.toLocaleString()}) × ${s.qty} = <b>${rowProfit.toLocaleString()} تومان</b></div>
+        `;
+      } else {
+        detailsHtml = `
+          <div class="line"><b>فرمول سود:</b> (قیمت فروش − تمام‌شده کیک) × تعداد فروش</div>
+          <div class="line">(${s.price.toLocaleString()} − ${s.unitCost.toLocaleString()}) × ${s.qty} = <b>${rowProfit.toLocaleString()} تومان</b></div>
+        `;
+      }
+
       row.innerHTML = `
-        <div class="info">
-          <b>${s.cakeName}</b> × ${s.qty}
-          <small>${s.date} — فروش هر عدد: ${s.price.toLocaleString()} — تمام‌شده: ${s.unitCost.toLocaleString()}</small>
+        <div class="sale-main">
+          <div class="info">
+            <b>${s.cakeName}</b> × ${s.qty} — ${typeText}
+            <small>${s.date} — فروش هر واحد: ${s.price.toLocaleString()} — تمام‌شده: ${s.unitCost.toLocaleString()}</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="profit ${rowProfit < 0 ? 'neg' : ''}">${rowProfit.toLocaleString()}</span>
+            <button class="edit-sale-btn" onclick="event.stopPropagation(); openEditSale(${s.id})">✏️</button>
+            <button class="del-btn" onclick="event.stopPropagation(); deleteSale(${s.id})">🗑</button>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="profit ${s.profit < 0 ? 'neg' : ''}">${s.profit.toLocaleString()} تومان</span>
-          <button class="del-btn" onclick="deleteSale(${s.id})">حذف</button>
+        <div class="sale-details" id="sale-details-${s.id}">
+          ${detailsHtml}
         </div>
       `;
+      row.onclick = () => toggleSaleDetails(s.id);
       salesList.appendChild(row);
     });
   }
@@ -994,11 +1253,13 @@ function renderFinance() {
       const row = document.createElement("div");
       row.className = "sale-row";
       row.innerHTML = `
-        <div class="info">
-          <b>${a.amount.toLocaleString()} تومان</b>
-          ${a.note ? `<small>${a.date} — ${a.note}</small>` : `<small>${a.date}</small>`}
+        <div class="sale-main">
+          <div class="info">
+            <b>${a.amount.toLocaleString()} تومان</b>
+            ${a.note ? `<small>${a.date} — ${a.note}</small>` : `<small>${a.date}</small>`}
+          </div>
+          <button class="del-btn" onclick="deleteAd(${a.id})">حذف</button>
         </div>
-        <button class="del-btn" onclick="deleteAd(${a.id})">حذف</button>
       `;
       adsList.appendChild(row);
     });
@@ -1052,10 +1313,9 @@ function renderMonthly() {
   });
 }
 
-// ---- پشتیبان‌گیری ----
 function saveBackup() {
   const backup = {
-    version: 1,
+    version: 3,
     date: new Date().toISOString(),
     customMaterials,
     cakes,
@@ -1095,6 +1355,11 @@ function loadBackup(event) {
       ads = data.ads || [];
       materials = defaultMaterials.concat(customMaterials);
       activeId = cakes.length ? cakes[0].id : null;
+      cakes.forEach(c => {
+        if (!c.unitsPerRecipe || c.unitsPerRecipe < 1) c.unitsPerRecipe = 1;
+        while (c.data.prices.length < materials.length) c.data.prices.push(0);
+        while (c.data.amounts.length < materials.length) c.data.amounts.push(0);
+      });
       saveCustomMats();
       saveCakes();
       saveSales();
@@ -1115,8 +1380,10 @@ function loadBackup(event) {
 document.getElementById("addMatModal").addEventListener("click", (e) => {
   if (e.target.id === "addMatModal") closeAddMaterial();
 });
+document.getElementById("editSaleModal").addEventListener("click", (e) => {
+  if (e.target.id === "editSaleModal") closeEditSale();
+});
 
-// ---- شروع ----
 loadData();
 renderMaterials();
 loadActive();
